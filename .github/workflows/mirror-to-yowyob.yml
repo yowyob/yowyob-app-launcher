@@ -1,0 +1,33 @@
+name: Mirror to yowyob organization
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-yowyob-app-launcher-main
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    # The workflow is mirrored too; this guard prevents a loop in the organization repository.
+    if: github.repository == 'Savhel/yowyob-app-launcher'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Push main to yowyob organization
+        env:
+          MIRROR_SSH_KEY: ${{ secrets.YOWYOB_MIRROR_SSH_KEY }}
+        run: |
+          test -n "$MIRROR_SSH_KEY"
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$MIRROR_SSH_KEY" > ~/.ssh/yowyob_app_launcher_mirror
+          chmod 600 ~/.ssh/yowyob_app_launcher_mirror
+          ssh-keyscan -H github.com >> ~/.ssh/known_hosts 2>/dev/null
+          git remote add yowyob git@github.com:yowyob/yowyob-app-launcher.git
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/yowyob_app_launcher_mirror -o IdentitiesOnly=yes" git push yowyob HEAD:main
