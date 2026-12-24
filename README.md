@@ -9,9 +9,20 @@ icône, adresse de présentation, adresse d'entrée) apparaît partout au procha
 
 ## Installation
 
+Le paquet n'est pas publié sur un registre public : il s'installe depuis son dépôt, à une version
+figée par étiquette.
+
+Membre de l'organisation `yowyob` (accès en lecture par défaut), votre clé SSH GitHub suffit :
+
 ```bash
-npm install @yowyob/app-launcher
+npm install git+ssh://git@github.com/yowyob/yowyob-app-launcher.git#v0.1.0
 ```
+
+Front hébergé hors de l'organisation, ou intégration continue : demandez une clé de déploiement en
+lecture sur ce dépôt plutôt qu'un jeton personnel, qui donnerait accès à tout le reste.
+
+Épinglez toujours l'étiquette. Sans elle, `npm install` suit `main` et une évolution du paquet
+arrive sans que vous l'ayez décidé.
 
 ## Usage
 
