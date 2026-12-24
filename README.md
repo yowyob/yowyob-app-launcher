@@ -71,3 +71,12 @@ retour validée. Sinon la tuile ouvre son adresse telle quelle, et la personne s
 Sur DevStarter, déclarez l'adresse d'entrée, l'icône et la page de présentation ; un administrateur
 valide les trois ensemble. Tant que l'adresse d'entrée n'est pas validée, l'application ne figure
 pas dans le lanceur : une tuile sans adresse ne mènerait nulle part.
+
+## Chaîne de recopie
+
+Mère `Savhel/yowyob-app-launcher` → miroir `yowyob/yowyob-app-launcher`, par un cron toutes les cinq
+minutes sur le serveur de développement (`~/recopie-app-launcher`). En avance simple uniquement :
+si le miroir a divergé, la recopie s'arrête et le journalise plutôt que de forcer.
+
+Le workflow `mirror-to-yowyob.yml` fait la même chose et reste en place, mais ne démarre pas tant
+que la facturation GitHub Actions du compte est bloquée.
