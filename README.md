@@ -15,7 +15,7 @@ figée par étiquette.
 Membre de l'organisation `yowyob` (accès en lecture par défaut), votre clé SSH GitHub suffit :
 
 ```bash
-npm install git+ssh://git@github.com/yowyob/yowyob-app-launcher.git#v0.1.0
+npm install git+ssh://git@github.com/yowyob/yowyob-app-launcher.git#v0.1.1
 ```
 
 Front hébergé hors de l'organisation, ou intégration continue : demandez une clé de déploiement en
