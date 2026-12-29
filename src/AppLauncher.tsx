@@ -9,6 +9,8 @@ export interface AppLauncherProps extends UseLauncherOptions {
     empty?: string;
     loading?: string;
     unavailable?: string;
+    /** Titre du groupe de tête : les applications où le compte tient un rôle. */
+    mine?: string;
   };
   className?: string;
   /** Rendu libre d'une tuile, si l'habillage par défaut ne convient pas. */
@@ -21,6 +23,7 @@ const FR = {
   empty: "Aucune application publiée.",
   loading: "Chargement…",
   unavailable: "Abonnement requis",
+  mine: "Mes applications",
 };
 
 /**
@@ -31,7 +34,7 @@ const FR = {
  */
 export function AppLauncher({ labels, className, renderApp, ...options }: AppLauncherProps) {
   const texte = { ...FR, ...labels };
-  const { apps, loading, hrefFor } = useLauncher(options);
+  const { apps, groups, loading, hrefFor } = useLauncher(options);
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
 
@@ -114,8 +117,26 @@ export function AppLauncher({ labels, className, renderApp, ...options }: AppLau
           {!loading && apps.length === 0 && (
             <p style={{ margin: 8, fontSize: 13 }}>{texte.empty}</p>
           )}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
-            {apps.map((app) =>
+          {/* Un titre par groupe, sauf s'il n'y en a qu'un : nommer l'unique groupe n'apprend
+              rien et ajoute une ligne entre la personne et ce qu'elle cherche. */}
+          {groups.map((groupe) => (
+            <div key={groupe.key}>
+              {groups.length > 1 && (
+                <p
+                  style={{
+                    margin: "8px 8px 4px",
+                    fontSize: 11,
+                    fontWeight: 600,
+                    textTransform: "uppercase",
+                    letterSpacing: ".04em",
+                    color: "#666",
+                  }}
+                >
+                  {groupe.mine ? texte.mine : groupe.label}
+                </p>
+              )}
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
+                {groupe.apps.map((app) =>
               renderApp ? (
                 <div key={app.clientId}>{renderApp(app, () => ouvrir(app))}</div>
               ) : (
@@ -160,9 +181,11 @@ export function AppLauncher({ labels, className, renderApp, ...options }: AppLau
                     {app.name}
                   </span>
                 </button>
-              ),
-            )}
-          </div>
+                  ),
+                )}
+              </div>
+            </div>
+          ))}
         </div>
       )}
     </div>

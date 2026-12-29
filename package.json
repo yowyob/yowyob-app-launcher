@@ -1,6 +1,6 @@
 {
   "name": "@yowyob/app-launcher",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Le bouton qui liste les applications Yowyob et y mène sans reconnexion.",
   "license": "UNLICENSED",
   "type": "module",

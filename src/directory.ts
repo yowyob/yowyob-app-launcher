@@ -17,6 +17,15 @@ export interface LauncherEntry {
   accessServiceCodes: string[];
   /** L'application a une adresse de retour validée, donc le passage par jeton est possible. */
   sso: boolean;
+  /**
+   * La famille sous laquelle ranger la tuile — « KSM », « Let's go », « Utilitaires ».
+   *
+   * <p>Posée par l'administration. <strong>Nulle est un cas normal</strong> : l'application se
+   * range alors avec les autres, sous « Autres ». Facultative aussi dans le type, parce qu'un
+   * noyau antérieur à la version 324 ne rend pas ce champ du tout — le lanceur doit continuer de
+   * fonctionner en face de lui plutôt que de rendre une grille vide.</p>
+   */
+  family?: string | null;
 }
 
 export interface DirectoryOptions {
